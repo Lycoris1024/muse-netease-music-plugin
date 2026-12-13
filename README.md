@@ -1,17 +1,14 @@
 # Muse 网易云音乐插件 (muse-netease-music-plugin)
 
-让 Muse 连接你的网易云音乐：搜歌推荐、歌单与听歌记录、情绪分析、收藏歌曲、一点直达 App 播放。
-
-通过听歌记录还能观察自己最近的情绪状态：这周单曲循环什么、深夜听什么、歌单风格有没有变化。
-
-> 这是观察和陪伴，不是心理诊断。分析结果请结合自己的真实感受校对。
+让 Muse 连接你的网易云音乐：搜歌推荐、歌单与听歌记录、收藏歌曲、一点直达 App 播放。
 
 ## 功能
 
 - 扫码登录网易云音乐账号（cookie 只保存在本地 `cookie.txt`，不会上传）
-- 拉取歌单列表
+- 搜歌、按你的听歌口味推荐歌曲
+- 生成 `orpheus://` 跳转链接，一点直达网易云 App 自动播放
+- 拉取歌单列表和「我喜欢的音乐」
 - 拉取最近一周 / 全部时间的听歌排行
-- 输出一份简单的情绪观察报告（高频歌曲、艺人分布、关键词情绪倾向）
 - 收藏歌曲到「我喜欢的音乐」（已实测可用，收藏后会验证歌曲确实进入列表）
 
 ## 使用
@@ -25,14 +22,11 @@ python3 src/like.py <歌曲ID>   # 收藏歌曲到「我喜欢的音乐」
 
 登录状态一般可维持数周，过期后重新 `npm run login` 即可。
 
-## 致谢 / 原作者
+## 情绪分析（可选）
 
-本项目基于以下开源项目，在此感谢原作者：
+通过听歌记录观察自己最近的情绪状态：这周单曲循环什么、深夜听什么、歌单风格有没有变化。`npm run analyze` 会输出一份简单的情绪观察报告（高频歌曲、艺人分布、关键词情绪倾向）。
 
-- [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) — 网易云音乐 Node.js API 原作者
-- [NeteaseCloudMusicApiEnhanced/api-enhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) — 社区维护的增强版，npm 包 `@neteasecloudmusicapienhanced/api`
-
-本仓库只包含调用上述 API 的客户端代码，不包含网易云音乐的任何官方接口实现。网易云音乐没有公开 API，本项目使用的是社区逆向的非官方接口，仅供个人学习使用，请勿用于商业用途，使用风险自负。
+> 这是观察和陪伴，不是心理诊断。分析结果请结合自己的真实感受校对。
 
 ## 已知限制：无法远程播放
 
@@ -46,6 +40,15 @@ python3 src/like.py <歌曲ID>   # 收藏歌曲到「我喜欢的音乐」
 
 - `cookie.txt` 相当于登录凭证，已加入 `.gitignore`，请勿分享给任何人
 - 听歌数据只保存在本地，不会上传到任何服务器
+
+## 致谢 / 原作者
+
+本项目基于以下开源项目，在此感谢原作者：
+
+- [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) — 网易云音乐 Node.js API 原作者
+- [NeteaseCloudMusicApiEnhanced/api-enhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) — 社区维护的增强版，npm 包 `@neteasecloudmusicapienhanced/api`
+
+本仓库只包含调用上述 API 的客户端代码，不包含网易云音乐的任何官方接口实现。网易云音乐没有公开 API，本项目使用的是社区逆向的非官方接口，仅供个人学习使用，请勿用于商业用途，使用风险自负。
 
 ## License
 
