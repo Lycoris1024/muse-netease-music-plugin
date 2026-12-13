@@ -1,0 +1,1 @@
+{"dependencies":{"@neteasecloudmusicapienhanced/api":"^4.42.0"},"description":"通过网易云听歌记录观察情绪状态的小工具","license":"MIT","name":"netease-emotion-analyzer","scripts":{"analyze":"python3 src/analyze.py","login":"python3 src/login_qr.py"},"version":"0.1.0"}

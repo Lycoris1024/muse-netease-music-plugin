@@ -1,0 +1,5 @@
+node_modules/
+cookie.txt
+login-qr.png
+*.log
+.DS_Store
